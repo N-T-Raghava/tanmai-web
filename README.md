@@ -1,36 +1,3 @@
-# Tanmai Raghava — Portfolio & Notes
-
-A monochromatic, responsive portfolio, project archive, literary blog and bookshelf. Ships as a dependency-free static website. No external API keys, database, or CMS required.
-
-## Preview locally
-
-Install Node.js 20 or later, then open a terminal in the folder containing package.json.
-
-```sh
-npm run dev
-```
-
-Visit http://127.0.0.1:4173. Press Ctrl+C to stop. Re-run after adding or editing content.
-
-For the exact public build, use `npm run build:public` followed by `npm run check`. Local development includes draft articles; public builds exclude them.
-
-## Publish with GitHub Pages
-
-1. On GitHub, create an **empty** public repository named `N-T-Raghava.github.io` (recommended for the root user site), or another repository name such as `portfolio`. Do not initialize with a README, license, or .gitignore, because these files already exist.
-2. Open a terminal in this folder, then:
-   ```sh
-   git init
-   git add .
-   git commit -m "Initial portfolio website"
-   git branch -M main
-   git remote add origin https://github.com/N-T-Raghava/N-T-Raghava.github.io.git
-   git push -u origin main
-   ```
-   Replace the remote URL if you used a different repository name. GitHub may prompt you to sign in via your credential manager. If this is an existing repository, clone it and copy the contents of this folder into that checkout instead.
-3. In GitHub, open Settings > Pages > Build and deployment > Source > GitHub Actions.
-4. Under Actions, select **Build and deploy portfolio**, then Run workflow (main). Afterwards, every push to main runs the build and deploy workflow automatically.
-5. The preferred root site URL is https://n-t-raghava.github.io/ ; a project site uses https://n-t-raghava.github.io/portfolio/ (if you named the repo portfolio). The workflow reads the Pages base URL and path automatically.
-
 ## Add a blog post
 
 Copy `templates/post.md` into `content/posts/your-slug.md`. Use a filename of lowercase letters, digits and hyphens. Edit the metadata between the two --- lines, then write Markdown underneath.
