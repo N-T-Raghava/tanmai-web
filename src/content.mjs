@@ -5,7 +5,7 @@ export const profile = {
   role: "Computer Science · IIT Kharagpur",
   next: "Incoming AI/ML intern at Fidelity Investments",
   github: "https://github.com/N-T-Raghava",
-  linkedin: "www.linkedin.com/in/tanmai-raghava", email: "tanmairaghav3836@gmail.com"
+  linkedin: "https://www.linkedin.com/in/tanmai-raghava", email: "tanmairaghav3836@gmail.com"
 };
 export const projects = [
   {
