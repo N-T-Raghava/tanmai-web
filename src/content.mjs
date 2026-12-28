@@ -5,9 +5,7 @@ export const profile = {
   role: "Computer Science · IIT Kharagpur",
   next: "Incoming AI/ML intern at Fidelity Investments",
   github: "https://github.com/N-T-Raghava",
-  codeforces: "https://codeforces.com/profile/Chintu28",
-  // Add verified URLs here when available.
-  linkedin: null, email: null, resume: null
+  linkedin: "www.linkedin.com/in/tanmai-raghava", email: "tanmairaghav3836@gmail.com"
 };
 export const projects = [
   {
