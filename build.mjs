@@ -16,9 +16,9 @@ for (const f of ['styles.css','client.js']) fs.copyFileSync('src/'+f,path.join(d
 
 const safe = s => String(s ?? '').replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const links = [
-  ['GitHub',github],
-  ['LinkedIn',linkedin],
-  ['Email',email ? 'mailto:'+email : null],
+  ['GitHub',profile.github],
+  ['LinkedIn',profile.linkedin],
+  ['Email',profile.email ? 'mailto:'+profile.email : null],
   ['Résumé',profile.resume]
 ].filter(([,url])=>url);
 const ext = (title,url,cls='')=>'<a class="'+cls+'" href="'+safe(url)+'" target="_blank" rel="noopener noreferrer">'+safe(title)+'</a>';
