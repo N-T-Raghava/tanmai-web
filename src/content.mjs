@@ -1,7 +1,7 @@
 // Edit profile and project case studies here. Posts and books live under content/.
 export const profile = {
   name: "Tanmai Raghava",
-  bio: "I study computer science at IIT Kharagpur. I’m interested in intelligent systems, the craft of building software, and the ideas I encounter away from a screen.",
+  bio: "I study computer science at IIT Kharagpur. I’m interested in machine learning, the engineering behind intelligent systems, the craft of building software, and the ideas I encounter away from a screen.",
   role: "Computer Science · IIT Kharagpur",
   next: "Incoming AI/ML intern at Fidelity Investments",
   github: "https://github.com/N-T-Raghava",
