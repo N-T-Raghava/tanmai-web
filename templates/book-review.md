@@ -7,6 +7,9 @@ draft: false
 bookTitle: Book title
 bookAuthor: Author name
 bookGenre: Fiction
+cover:
 ---
 
-Write your review here. A post with bookTitle and bookAuthor also creates a bookshelf entry automatically, unless a matching book already exists.
+Write your review here. Put the book cover image in src/assets/books/ and set cover to /assets/books/filename.jpg.
+
+The published review appears in the Writing page, under Books, with the cover beside it.

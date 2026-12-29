@@ -4,11 +4,10 @@ date: 2026-12-24
 category: Books
 excerpt: On power, greed, blind loyalty, and the quiet heartbreak of those who simply keep working.
 draft: true
-image: /assets/reading.png
-imageAlt: An open book on a desk in monochrome window light
 bookTitle: Animal Farm
 bookAuthor: George Orwell
 bookGenre: Classic fiction
+cover: /assets/bookcovers/aimal-farm.png
 ---
 
 I went into Animal Farm expecting a short, simple story. What surprised me was how much Orwell manages to say through so few pages. It is not just a story about animals. It is a story about people, power, and what happens when the desire to do something good slowly turns into something else.

@@ -23,5 +23,9 @@ for(const file of html){
     assert.ok(fs.existsSync(target)&&(fs.statSync(target).isFile()||fs.existsSync(path.join(target,'index.html'))),file+' has broken link '+rel);
   }
 }
-assert.ok(html.length>=9);
+// Primary routes must exist regardless of how many posts/projects are published.
+for(const route of ['index.html','work/index.html','writing/index.html','about/index.html','404.html','rss.xml']){
+  assert.ok(fs.existsSync(path.join(root,route)),'Missing required page: '+route);
+}
+assert.ok(!fs.existsSync(path.join(root,'bookshelf')),'The retired bookshelf page should not be generated.');
 console.log('Passed HTML and internal-link checks for '+html.length+' pages.');

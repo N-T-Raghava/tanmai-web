@@ -49,8 +49,23 @@ export function renderMarkdown(body) {
   }
   flushP();flushL();return out.join('\n');
 }
-function entries(dir){return fs.readdirSync(dir).filter(f=>f.endsWith('.md')).sort().map(f=>readMarkdown(path.join(dir,f)));}
+function entries(dir){return fs.existsSync(dir)?fs.readdirSync(dir).filter(f=>f.endsWith('.md')).sort().map(f=>readMarkdown(path.join(dir,f))):[];}
 function required(entry,fields){for(const k of fields)if(!entry.meta[k])throw new Error(entry.slug+': missing '+k);}
+// Images are local assets (recommended) or absolute HTTP(S) URLs.
+function imagePath(value,field,slug){
+  if(!value)return null;
+  if(!/^(?:https?:\/\/|\/[^/])/i.test(value))throw new Error(slug+': '+field+' must be an /assets/ path or an absolute HTTP(S) URL.');
+  return value;
+}
+function currentRead(){
+  const file='content/current-reading.md';
+  if(!fs.existsSync(file))return null;
+  const e=readMarkdown(file),m=e.meta;
+  // An empty template means there is no book to display.
+  if(!m.title&&!m.author&&!m.cover)return null;
+  required(e,['title','author']);
+  return {title:m.title,author:m.author,cover:imagePath(m.cover,'cover',e.slug),coverAlt:m.coverAlt||m.title+' book cover',note:e.body};
+}
 function displayDate(s){return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z'));}
 export function loadContent({production=false}={}) {
   const allPosts=entries('content/posts').map(e=>{
@@ -59,20 +74,8 @@ export function loadContent({production=false}={}) {
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||Number.isNaN(new Date(date+'T12:00:00Z').getTime()))throw new Error(e.slug+': Date must be YYYY-MM-DD.');
     const words=e.body.trim().split(/\s+/).filter(Boolean).length;
     if(!['Books','Technology','Society & Policy','Miscellaneous'].includes(m.category))throw new Error(e.slug+': invalid category');
-    return {...m,slug:e.slug,displayDate:displayDate(date),readingTime:Math.max(1,Math.ceil(words/210))+' min read',draft:m.draft==='true',bodyHtml:renderMarkdown(e.body),excerpt:m.excerpt||e.body.split('\n\n')[0].slice(0,180),image:m.image||null,imageAlt:m.imageAlt||'Editorial photograph',book:m.bookTitle&&m.bookAuthor?{title:m.bookTitle,author:m.bookAuthor,genre:m.bookGenre||'Book'}:null};
+    return {...m,slug:e.slug,displayDate:displayDate(date),readingTime:Math.max(1,Math.ceil(words/210))+' min read',draft:m.draft==='true',bodyHtml:renderMarkdown(e.body),excerpt:m.excerpt||e.body.split('\n\n')[0].slice(0,180),image:imagePath(m.image,'image',e.slug),imageAlt:m.imageAlt||'Editorial photograph',book:m.bookTitle&&m.bookAuthor?{title:m.bookTitle,author:m.bookAuthor,genre:m.bookGenre||'Book',cover:imagePath(m.cover,'cover',e.slug),coverAlt:m.coverAlt||m.bookTitle+' book cover'}:null};
   }).sort((a,b)=>b.date.localeCompare(a.date));
   const posts=allPosts.filter(p=>!production||!p.draft);
-  const books=entries('content/books').map(e=>{
-    required(e,['title','author','status']);
-    if(!['Reading','Finished','Want to read'].includes(e.meta.status))throw new Error(e.slug+': invalid reading status.');
-    return {...e.meta,slug:e.slug,note:e.body,review:posts.find(p=>p.slug===e.meta.review)?.slug||null,genre:e.meta.genre||'Book'};
-  });
-  // A review with book metadata automatically creates a finished-book entry
-  // unless a separate book file defines its status or notes.
-  for(const p of posts){
-    if(p.book&&!books.some(b=>b.title.toLowerCase()===p.book.title.toLowerCase()&&b.author.toLowerCase()===p.book.author.toLowerCase())){
-      books.push({...p.book,slug:p.slug,status:'Finished',note:p.excerpt,review:p.slug});
-    }
-  }
-  return {posts,books};
+  return {posts,currentReading:currentRead()};
 }

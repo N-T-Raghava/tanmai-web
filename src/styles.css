@@ -165,16 +165,6 @@ p{color:var(--muted)}
 .article-text>p{font-family:var(--serif);font-size:1.12rem;line-height:1.9;color:var(--fg);margin:0 0 22px}
 .article-text>p.draft-note{font:italic .84rem/1.65 var(--sans);color:var(--muted)}
 .reading-progress{height:3px;position:fixed;top:0;left:0;right:0;background:var(--fg);transform-origin:left;transform:scaleX(0);z-index:100}
-.books-grid{display:grid;grid-template-columns:1fr;gap:20px}
-.book-entry{display:flex;align-items:center;gap:30px;padding:27px 0;border-bottom:1px solid var(--line)}
-.book-cover{flex:none;width:143px;min-height:198px;display:flex;flex-direction:column;justify-content:space-between;background:#252525;color:#f4f4f4;padding:15px 13px 15px 17px;box-shadow:inset 5px 0 0 #454545;border:1px solid #373737}
-.book-cover-top{font: .61rem/1.5 var(--mono);letter-spacing:.035em;color:#d1d1d1}
-.book-cover-title{font:400 1.56rem/1.12 var(--serif);letter-spacing:-.03em}
-.book-cover-author{font-size:.75rem}
-.book-entry-info .eyebrow{margin-bottom:10px}
-.book-entry-info h2{font:400 1.8rem/1.2 var(--serif);letter-spacing:-.035em}
-.book-author{font-size:.88rem;margin-bottom:8px}
-.book-entry-info p:not(.book-author){font-size:.93rem;margin-bottom:12px;max-width:490px}
 .about-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(220px,.75fr);gap:65px;padding:32px 0 72px;border-top:1px solid var(--fg)}
 .about-main p{margin-bottom:22px;font-size:1.03rem}
 .about-main h2:not(:first-child){margin-top:35px}
@@ -271,14 +261,6 @@ p{color:var(--muted)}
   .article-image{margin-bottom:23px;aspect-ratio:1.65}
   .article-text>p{font-size:1.04rem;line-height:1.87}
   .article-end{margin-top:24px}
-  .book-entry{gap:17px;align-items:flex-start;padding:20px 0}
-  .book-cover{width:103px;min-height:150px;padding:10px}
-  .book-cover-top{font-size:.54rem}
-  .book-cover-title{font-size:1.22rem}
-  .book-cover-author{font-size:.64rem}
-  .book-entry-info h2{font-size:1.5rem}
-  .book-entry-info .eyebrow{font-size:.67rem;margin-bottom:6px}
-  .book-entry-info p:not(.book-author){font-size:.84rem}
   .about-grid{grid-template-columns:1fr;gap:22px;padding:25px 0 48px}
   .about-aside{padding:0;border-left:0}
   .about-mark{font-size:4.7rem;margin-bottom:12px}
@@ -291,7 +273,7 @@ p{color:var(--muted)}
   .hero-actions .button{white-space:normal}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-/* Literary typography for the archive and bookshelf, balanced against the technical pages. */
+/* Literary typography for the writing archive, balanced against the technical pages. */
 body[data-section=writing] .page-intro h1{font-family:var(--serif);font-weight:400;letter-spacing:-.06em;font-size:clamp(3rem,6.8vw,5.7rem);line-height:1.07}
 @media(max-width:680px){body[data-section=writing] .page-intro h1{font-size:clamp(2.7rem,10vw,4.4rem)}}
 .feature-post.text-only{grid-template-columns:1fr;padding:12px 0}
@@ -308,4 +290,74 @@ body[data-section=writing] .page-intro h1{font-family:var(--serif);font-weight:4
 
 .hero-content h1 {
     margin-bottom: 40px;
+}
+
+
+/* Writing: one current read, and portrait covers for completed book reviews. */
+.current-reading {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  border-top: 1px solid var(--line);
+  padding-block: 23px 28px;
+  margin-bottom: 12px;
+}
+.current-cover, .review-cover {
+  width: 96px;
+  height: 144px;
+  flex: none;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+.current-reading-info { min-width: 0; }
+.current-reading-info h2 {
+  font: 400 clamp(1.55rem, 3vw, 2.05rem)/1.18 var(--serif);
+  letter-spacing: -.04em;
+  margin: 7px 0 5px;
+  overflow-wrap: anywhere;
+}
+.current-author { font-size: .96rem; color: var(--muted); }
+.current-reading-note { font-size: .9rem; margin-top: 9px; max-width: 560px; }
+.feature-post.book-feature, .post-list .feature-post.book-feature {
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 30px;
+  align-items: center;
+}
+.feature-image.portrait-cover, .post-list .feature-image.portrait-cover {
+  width: 100%;
+  aspect-ratio: 2/3;
+  background: transparent;
+  overflow: visible;
+}
+.feature-image.portrait-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.book-feature:hover img { transform: none; }
+.review-book-meta {
+  font-size: .88rem;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.book-note { justify-content: flex-start; gap: 22px; }
+.book-note .book-note-info h2 {
+  margin: 6px 0 5px;
+  font: 400 1.45rem/1.24 var(--serif);
+  letter-spacing: -.025em;
+}
+.book-note .book-note-info p { margin: 0; }
+@media (max-width: 680px) {
+  .current-reading { gap: 16px; padding-block: 18px 22px; margin-bottom: 8px; }
+  .current-cover, .review-cover { width: 76px; height: 114px; }
+  .current-reading-info h2 { font-size: 1.6rem; }
+  .feature-post.book-feature, .post-list .feature-post.book-feature {
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 15px;
+    align-items: start;
+  }
+  .book-feature .feature-copy h3 { font-size: 1.4rem; }
+  .book-feature .feature-copy p { font-size: .88rem; }
+  .book-note { gap: 15px; }
 }
