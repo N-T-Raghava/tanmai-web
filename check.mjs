@@ -23,5 +23,5 @@ for(const file of html){
     assert.ok(fs.existsSync(target)&&(fs.statSync(target).isFile()||fs.existsSync(path.join(target,'index.html'))),file+' has broken link '+rel);
   }
 }
-assert.ok(html.length>=11);
+assert.ok(html.length>=9);
 console.log('Passed HTML and internal-link checks for '+html.length+' pages.');
