@@ -37,41 +37,16 @@ export const projects = [
     ]
   },
   {
-    slug:"less-replication", title:"LESS Replication", kind:"Research",year:"2026",
+    slug:"less-implementation", title:"LESS Implementation", kind:"Research",year:"2026",
     intro:"Gradient-based data selection for efficient LLM instruction tuning.",
-    description:"Replicating Low-rank Gradient Similarity Search (LESS), a method for selecting useful instruction-tuning examples using projected gradient similarity.",
+    description:"Implemented Low-rank Gradient Similarity Search (LESS), a method for selecting useful instruction-tuning examples using projected gradient similarity.",
     tags:["LLMs","PyTorch","Research"],featured:true,
     metrics:[["9,000","Candidate examples"],["450","Top 5% selected"],["41.95%","LESS-selected MMLU accuracy"]],
     sections:[
       ["The problem","Does selecting a small, relevant subset of training data produce better adaptation than a random subset or even a larger training set?"],
-      ["The approach","The replication uses Qwen2.5-1.5B with LoRA adaptation, projected gradients, and a candidate instruction dataset. The target is MMLU across its subjects. Projected gradient similarity ranks candidate examples against the target task."],
+      ["The approach","The implementation uses Qwen2.5-1.5B with LoRA adaptation, projected gradients, and a candidate instruction dataset. The target is MMLU across its subjects. Projected gradient similarity ranks candidate examples against the target task."],
       ["Results","In the recorded 1.5B experiment, base accuracy was 46.72%, Random-450 was 37.69%, Full-9000 was 40.19%, and LESS-450 was 41.95%. LESS performed better than the full and random fine-tuning sets, although none exceeded the base model."],
       ["What I explored","The experiment reinforced the importance of data selection, baseline comparisons and careful reporting. A better result among fine-tuned models does not necessarily mean improvement over the original base model."]
-    ]
-  },
-  {
-    slug:"chainrag",title:"Multi-hop Information Retrieval",kind:"Research",year:"2026",
-    intro:"Exploring iterative reasoning and retrieval through IRCoT and ChainRAG.",
-    description:"A term-project exploration of retrieval and reasoning methods for multi-hop question answering.",
-    tags:["Retrieval","RAG","NLP"],featured:false,
-    metrics:[],
-    sections:[
-      ["The problem","Questions that require combining evidence from multiple sources are difficult for a single-pass retriever. The relevant evidence may only become clear after an intermediate reasoning step."],
-      ["The approach","The project investigates iterative retrieval and reasoning methods, including IRCoT and ChainRAG, across HotpotQA, 2WikiMultiHopQA and IIRC."],
-      ["What I explored","Relevance and answer correctness must be measured separately. Retrieval recall does not always translate directly into exact-answer accuracy."]
-    ]
-  },
-  {
-    slug:"thalassemia-classifier",title:"Alpha-Thalassemia Classifier",kind:"Applied ML",year:"2025",
-    intro:"A four-class phenotype classification experiment using blood parameters.",
-    description:"An applied machine learning project exploring classification of normal, silent, trait and major alpha-thalassemia phenotypes.",
-    tags:["XGBoost","SHAP","Data science"],featured:false,
-    metrics:[["98.8%","Reported test accuracy"],["0.53","Macro F1"],["50%","Silent phenotype recall"]],
-    sections:[
-      ["The problem","Class imbalance makes overall accuracy a misleading metric for rare phenotype classes."],
-      ["The approach","The project uses curated clinical features and synthetic oversampling to build an experimental four-class classifier. XGBoost was evaluated with per-class recall and SHAP-based feature interpretation."],
-      ["Results","Reported test accuracy was 98.8%, but macro F1 was 0.53. Silent recall reached 50% and trait recall reached 85%. This is a student research experiment, not a clinically validated diagnostic tool."],
-      ["What I explored","The strongest-looking metric may hide the most important errors. Per-class evaluation and interpretability helped clarify model limitations."]
     ]
   }
 ];
