@@ -1,5 +1,5 @@
 ---
-title: Animal Farm: More than a story about animals
+title: Animal Farm: A Must-Read Classic, PS: It's never about animals
 date: 2026-12-24
 category: Books
 excerpt: On power, greed, blind loyalty, and the quiet heartbreak of those who simply keep working.
