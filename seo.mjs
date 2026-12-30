@@ -209,6 +209,11 @@ export function addSeo({ dist, profile, projects, posts }) {
         escape(name + ' — Portfolio & Writing') + '">'
       ];
 
+      // Google Search Console verification
+      if (page.route === '') {
+        tags.push('<meta name="google-site-verification" content="SBtrp2NEe3gnsugaOaDnjvqcvbT1TiYieHr6qUiHkho" />');
+      }
+
       if (page.imageUrl) {
         tags.push(
           '<meta property="og:image" content="' +
