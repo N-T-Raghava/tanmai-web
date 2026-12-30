@@ -10,9 +10,7 @@ bookGenre: Contemporary fiction
 cover: /assets/bookcovers/answer-is-no.png
 ---
 
-This book is fantastic. It's witty, wholesome, eye-opening, and somehow manages to tick every box of what a good novel should be. Barely sixty pages long, yet it packs so much wisdom that, at one point, I was almost annotating every page. At this rate, I might as well have highlighted the entire book.
-
-At its heart, it's a story about a man who prefers to be left alone, how his little world is turned upside down, and how he navigates through a series of rather unexpected conversations.
+This book is fantastic. It's witty, wholesome, eye-opening, and somehow manages to tick every box of what a novel should be. Barely sixty pages long, yet it packs so much wisdom that, at one point, I was almost annotating every page. At this rate, I might as well have highlighted the entire book. At its heart, it's a story about a man who prefers to be left alone, how his little world is turned upside down, and how he navigates through a series of rather unexpected conversations.
 
 And Fredrik Backman! What a wonderful way he has with words. His writing is packed with similes and metaphors, often so absurdly witty that you can't help but stop and visualize them. For instance:
 
@@ -20,7 +18,7 @@ And Fredrik Backman! What a wonderful way he has with words. His writing is pack
 
 I mean, how does one even come up with that? And why can I suddenly picture a ridiculously happy raccoon? It's these little things that give his writing its charm and draw you closer to the story.
 
-The characters are just as wonderful. Some seem rather grumpy or peculiar at first, but as the pages turn, you begin to see who they really are. Watching their layers unfold is one of the most beautiful parts of the book. I absolutely loved how everyone got their little happy endings. (Yes, I'm secretly a sucker for happy endings. Hehe.)
+The characters are just as iconic. Some seem rather grumpy or peculiar at first, but as the pages turn, you begin to see who they really are. Watching their layers unfold is one of the most beautiful parts of the book. I absolutely loved how everyone got their little happy endings. (Yes, I'm secretly a sucker for happy endings. Hehe.)
 
 :::spoiler
 **A little spoiler ahead:** I couldn't contain my excitement when she discovered it was a black kitten. And towards the end, those two simple words, *“They jumped.”* Damn. I could genuinely feel what that woman must have felt. It's remarkable how two words can carry so much emotion.
