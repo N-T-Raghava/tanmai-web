@@ -6,7 +6,7 @@ excerpt: On power, greed, blind loyalty, and the quiet heartbreak of those who s
 draft: false
 bookTitle: Animal Farm
 bookAuthor: George Orwell
-bookGenre: Classic fiction
+bookGenre: Dystopian fiction, Poltical Satire
 cover: /assets/bookcovers/aimal-farm.png
 ---
 
