@@ -38,6 +38,38 @@ export function renderMarkdown(body) {
     if(/^\s*```/.test(line)){
       flushP();flushL();let code=[];while(++i<lines.length&&!/^\s*```/.test(lines[i]))code.push(lines[i]);out.push('<pre><code>'+escapeHtml(code.join('\n'))+'</code></pre>');continue;
     }
+    // Collapsible spoiler blocks
+    if (/^:::spoiler\s*$/.test(line.trim())) {
+      flushP();
+      flushL();
+
+      const spoilerLines = [];
+
+      while (
+        ++i < lines.length &&
+        lines[i].trim() !== ':::'
+      ) {
+        spoilerLines.push(lines[i]);
+      }
+
+      if (i >= lines.length) {
+        throw new Error('Unclosed spoiler block. Add ::: to close it.');
+      }
+
+      out.push(
+        '<details class="spoiler">' +
+          '<summary>' +
+            '<span class="spoiler-closed">Spoiler ahead — click to reveal</span>' +
+            '<span class="spoiler-open">Spoiler revealed — click to hide</span>' +
+          '</summary>' +
+          '<div class="spoiler-body">' +
+            renderMarkdown(spoilerLines.join('\n')) +
+          '</div>' +
+        '</details>'
+      );
+
+      continue;
+    }
     if(!line.trim()){flushP();flushL();continue;}
     const heading=/^(#{1,6})\s+(.+)$/.exec(line);
     if(heading){flushP();flushL();const n=Math.min(6,heading[1].length+1);out.push('<h'+n+'>'+inline(heading[2])+'</h'+n+'>');continue;}

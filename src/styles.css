@@ -361,3 +361,56 @@ body[data-section=writing] .page-intro h1{font-family:var(--serif);font-weight:4
   .book-feature .feature-copy p { font-size: .88rem; }
   .book-note { gap: 15px; }
 }
+
+/* Collapsible spoiler blocks */
+
+.spoiler {
+  margin: 24px 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.spoiler summary {
+  padding: 14px 18px;
+  background: var(--panel);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.spoiler summary:hover {
+  background: var(--hover);
+}
+
+.spoiler-open {
+  display: none;
+}
+
+.spoiler[open] .spoiler-closed {
+  display: none;
+}
+
+.spoiler[open] .spoiler-open {
+  display: inline;
+}
+
+.spoiler-body {
+  padding: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.spoiler-body p {
+  color: var(--fg);
+  margin-bottom: 16px;
+}
+
+.spoiler-body p:last-child {
+  margin-bottom: 0;
+}
