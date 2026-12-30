@@ -3,7 +3,7 @@ title: The Answer Is No: Witty and surprisingly packed with Wisdom
 date: 2026-12-30
 category: Books
 excerpt: A man perfectly content with his own company, a world that refuses to leave him alone, and the absurdities that follow.
-draft: true
+draft: flase
 bookTitle: The Answer is No
 bookAuthor: Fredrik Backman
 bookGenre: Contemporary fiction
