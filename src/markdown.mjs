@@ -35,6 +35,12 @@ export function renderMarkdown(body) {
   const flushL=()=>{if(list){out.push('<'+list+'>'+listLines.map(x=>'<li>'+inline(x)+'</li>').join('')+'</'+list+'>');list=null;listLines=[];}};
   for(let i=0;i<lines.length;i++){
     const line=lines[i];
+    if (/^\s*\*\*\*\s*$/.test(line)) {
+      flushP();
+      flushL();
+      out.push('<div class="scene-break" role="separator">* * *</div>');
+      continue;
+    }
     if(/^\s*```/.test(line)){
       flushP();flushL();let code=[];while(++i<lines.length&&!/^\s*```/.test(lines[i]))code.push(lines[i]);out.push('<pre><code>'+escapeHtml(code.join('\n'))+'</code></pre>');continue;
     }

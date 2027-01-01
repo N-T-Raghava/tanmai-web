@@ -414,3 +414,13 @@ body[data-section=writing] .page-intro h1{font-family:var(--serif);font-weight:4
 .spoiler-body p:last-child {
   margin-bottom: 0;
 }
+
+.scene-break {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  letter-spacing: 0.35em;
+  color: var(--muted);
+  margin: 38px 0;
+  user-select: none;
+}
