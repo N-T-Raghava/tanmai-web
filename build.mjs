@@ -97,3 +97,6 @@ const approved=posts.filter(p=>!p.draft);
 fs.writeFileSync(path.join(dist,'rss.xml'),'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Notes in the Margins</title><link>'+safe(siteOrigin+'/writing/')+'</link><description>Books, ideas, and everything in between.</description>'+approved.map(p=>'<item><title>'+safe(p.title)+'</title><link>'+safe(siteOrigin+'/writing/'+p.slug+'/')+'</link><guid>'+safe(siteOrigin+'/writing/'+p.slug+'/')+'</guid><description>'+safe(p.excerpt)+'</description><pubDate>'+new Date(p.date+'T12:00:00Z').toUTCString()+'</pubDate></item>').join('')+'</channel></rss>');
 fs.writeFileSync(path.join(dist,'.nojekyll'),'');
 console.log('Built', projects.length, 'project pages,', posts.length, 'article(s), and 4 primary pages.');
+
+import { addSeo } from './seo.mjs';
+addSeo({ dist, profile, projects, posts });
